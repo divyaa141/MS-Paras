@@ -1,64 +1,36 @@
-.alignment1{
-    overflow: hidden;
-}
-.division4{
-    width: 100%;
-}
-.Bathware{
-    text-align: left;
-    color: teal;
-    letter-spacing:7px ;
-    font-size: 30px;
-
-}
-.p3{
-    color: #777;
-    line-height: 28px;
-    font-family: sans-serif;
-    text-align: left;
-    font-size: 16px;
-}
-.button2{
-    border-color: silver;
-    background-color: #fff;
-    color: rgb(46, 45, 45);
-    font-family: sans-serif;
-    margin-right: 30em;
-    width: 30%;
-    border-radius: 0;
-    font-size: 16px;
-    height: 45px;
-    position: relative;
-    cursor: pointer;
-    margin-top: 15px;
-    
-}
-.button2:hover{
-    background-color:grey;
-    color: white;
+.ps-marble-media {
+  aspect-ratio: 16 / 10;
 }
 
-.bath3{
-    height: 18em;
-    width: 41.5%;
-    margin: 3.5px;
-    /* box-sizing: border-box; */
+.ps-stone-origin {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(20, 18, 16, 0.88);
+  color: var(--ps-gold);
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--ps-radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.bath1{
-    height: 18em;
-    width: 56%;
-    margin: 3px;
 
-    /* box-sizing: border-box; */
-
+.ps-stone-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
-.bath2{
-    height: 24em;
-    width: 100%;
 
-    /* box-sizing: border-box; */
-
+.ps-stone-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
 }
-.align1{
-    margin-top: 7em;
+
+.ps-stone-desc {
+  color: var(--ps-stone-dark);
+  font-size: 0.96rem;
+  margin-bottom: 1rem;
 }

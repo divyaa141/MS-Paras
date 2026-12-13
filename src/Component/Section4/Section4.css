@@ -1,69 +1,36 @@
-/* *{
-    margin: 0;
-    padding: 0;
-} */
-.alignment4{
-    overflow: hidden;
+.ps-upvc-media {
+  aspect-ratio: 16 / 10;
 }
-.division7{
-    width: 100%;
-}
-.align4{
-margin-top: 3em;
-}
-.our-brands{
-    /* margin-top: 1.5em; */
-    font-weight: 600;
-    font-size: 30px;
-    font-family: sans-serif;
-    color: rgb(82, 79, 79);
-    letter-spacing: 2px;
-    text-align: center;
-}
-.brandcard1{
-    height: 20em;
-    width: 50%;
-    border: 1px solid silver;
-    background-color: white;
-    margin: 3px;
-}
-.brandcard2{
-    height: 20em;
-    width: 50%;
-    border: 1px solid silver;
-    background-color: white;
-    margin: 3px;
-}
-.brandcard3{
-    height: 20em;
-    width: 50%;
-    border: 1px solid silver;
-    background-color: white;
-    margin: 3px;
-}
-.brandcard4{
-    height: 20em;
-    width: 50%;
-    border: 5px solid silver;
-    background-color: white;
-    margin: 3px;
-}
-.brandcard5{
-    height: 20em;
-    width: 50%;
-    border: 1px solid silver;
-    background-color:  white;
-    margin: 3px;
-}
-.img1{
-    /* height: 28em; */
-    /* width: 100%; */
 
-    border: 1px solid silver;
-    background-color: #fff;
-   
-   
+.ps-upvc-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(20, 18, 16, 0.88);
+  color: var(--ps-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--ps-radius-sm);
 }
-section{
-    min-height: 27em;
+
+.ps-upvc-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.ps-upvc-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.ps-upvc-desc {
+  color: var(--ps-stone-dark);
+  font-size: 0.96rem;
+  margin-bottom: 1rem;
 }

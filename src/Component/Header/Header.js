@@ -1,101 +1,104 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link, useHistory, useLocation } from "react-router-dom";
+import { Navbar, Nav, Container } from "react-bootstrap";
+import BrandLogo from "../BrandLogo/BrandLogo";
+import businessInfo, { getTelHref, getWhatsAppHref } from "../../config/businessInfo";
 import "./Header.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
 
+const navItems = [
+  { label: "Home", path: "/", hash: "" },
+  { label: "About Us", path: "/", hash: "#about" },
+  { label: "Products", path: "/", hash: "#products" },
+  { label: "Gallery", path: "/", hash: "#gallery" },
+  { label: "Contact", path: "/", hash: "#contact" },
+];
 
 export default function Header() {
+  const [expanded, setExpanded] = useState(false);
+  const history = useHistory();
+  const location = useLocation();
+
+  const handleNavClick = (event, item) => {
+    event.preventDefault();
+    setExpanded(false);
+
+    if (!item.hash) {
+      if (location.pathname !== "/") {
+        history.push("/");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (location.pathname !== "/") {
+      history.push(`/${item.hash}`);
+      return;
+    }
+
+    const target = document.querySelector(item.hash);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <header className="head1">
-      <div className="container">
-      <div className="row">
-        {/* <div className="col-md-1 "></div> */}
+    <header className="ps-header-wrap sticky-top">
+      <Navbar
+        expand="lg"
+        expanded={expanded}
+        onToggle={setExpanded}
+        className="ps-navbar"
+      >
+        <Container>
+          <Navbar.Brand
+            as={Link}
+            to="/"
+            onClick={(e) => handleNavClick(e, { path: "/", hash: "" })}
+            className="ps-brand"
+          >
+            <BrandLogo variant="dark" />
+          </Navbar.Brand>
 
-        <div className="col-md-6 col-xs-2 ">
-          <a className="phone" href="#">   
-                
-            <i className="fas fa-phone-alt"></i> <span className="hidden-xs"></span>
-          </a>
-          |
-          <a className="email" href="#">
-            
-            <i className="fas fa-envelope"></i><span className="hidden-xs"></span>
-          </a>
-        </div>
+          <Navbar.Toggle
+            aria-controls="ps-main-navbar"
+            className="ps-nav-toggle"
+          />
 
-        <div className="col-md-3 col-xs-2 colm">
-          <a className="Download-app" href="#">
-          <span className="hidden-xs">Download App </span>
-              <i className="fab fa-android"></i>|
-            <i className="fab fa-apple"></i>
-          </a>
-        </div>
+          <Navbar.Collapse id="ps-main-navbar">
+            <Nav className="ms-auto align-items-lg-center ps-nav-list">
+              {navItems.map((item) => (
+                <Nav.Link
+                  key={item.label}
+                  href={item.hash ? `/${item.hash}` : "/"}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className="ps-nav-link"
+                >
+                  {item.label}
+                </Nav.Link>
+              ))}
+            </Nav>
 
-        <div className="col-md-3 col-xs-2">
-          <a className="Login" href="#">
-            Login|Signup
-          </a>
-        </div>
-
-        {/* <div className="col-md-1 col-xs-6"></div> */}
-      </div>
-      </div>
+            <div className="ps-nav-actions">
+              <a
+                href={getTelHref(businessInfo.primaryPhone)}
+                className="ps-nav-call-btn"
+              >
+                <i className="fas fa-phone-alt" aria-hidden="true"></i>
+                Call Now
+              </a>
+              <a
+                href={getWhatsAppHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-nav-wa-btn"
+              >
+                <i className="fab fa-whatsapp" aria-hidden="true"></i>
+                Enquire
+              </a>
+            </div>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
     </header>
-
-
-    // <header className="header-top-row">
-    //   <div className="container">
-    //     <div className="row">
-    //       <div className="col-md-5 col-2">
-    //         <a href="#">
-    //           <span className="hidden-xs visible-md ">
-    //             <i className="fas fa-phone-alt" aria-hidden="true"></i>
-    //             1800-1030-004
-    //           </span>
-    //         </a>
-    //         <a href="#">
-    //           <span className="hidden-md hidden-lg">
-    //             <i className="fas fa-phone-alt" aria-hidden="true"></i>
-                
-    //           </span>
-    //         </a>
-    //         <span className="leftpadding5 leftpadding5m">|</span>
-            
-    //         <a href="mailto:marketing@somanyceramics.com">
-    //           <span className="hidden-xs visible-md  ">
-    //             <i className="fas fa-envelope" aria-hidden="true"></i>
-    //             marketing@somanyceramics.com
-    //           </span>
-    //         </a>
-    //         <a href="mailto:marketing@somanyceramics.com">
-    //           <span className="hidden-md hidden-lg ">
-    //             <i className="fas fa-envelope" aria-hidden="true"></i>
-              
-    //           </span>
-    //         </a>
-    //       </div>
-
-    //       <div className="col-md-5 col-3">
-    //         <span className="hidden-xs">Download App</span>
-    //         <a href="https://play.google.com/store/apps/details?id=com.somany.trumpet">
-    //           <span className="leftpadding5 leftpadding5m">
-    //           <i className="fab fa-android" aria-hidden="true"></i>
-    //           </span>
-    //         </a>
-    //         <span className="leftpadding5 leftpadding5m">|</span>
-    //         <a href="https://itunes.apple.com/in/app/somany/id1148944529?mt=8">
-    //           <span className="leftpadding5 leftpadding5m">
-    //           <i className="fab fa-apple" aria-hidden="true"></i>
-    //           </span>
-
-    //         </a>
-    //       </div>
-    //       <div className="col-md-3 col-xs-3">
-    //         <a href="#" className="marginright10 marginright10m hidden-xs">Login</a>
-    //         <span className="marginright10 marginright10m hidden-xs">|</span>
-    //         <a href="#" className="marginright10 marginright10m hidden-xs">Sign Up</a>
-    //       </div>
-    //     </div>
-    //   </div>
-    // </header>
   );
 }

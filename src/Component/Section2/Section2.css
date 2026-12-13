@@ -1,34 +1,62 @@
-.alignment2{
-    overflow: hidden;
+.ps-granite-card {
+  background-color: #1c1916;
+  border: 1px solid rgba(180, 138, 82, 0.25);
+  border-radius: var(--ps-radius-md);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--ps-transition), border-color var(--ps-transition);
 }
-.division5{
-width: 100%;
-min-height: auto;
-}
-.tiles_align{
-    text-align: left;
-    color: rgb(138, 132, 132);
-    font-size: 20px;
 
+.ps-granite-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ps-gold);
 }
-.bathware_align{
-    text-align: left;
-    color: rgb(138, 132, 132);
-    font-size: 20px;
 
+.ps-granite-media {
+  aspect-ratio: 16 / 10;
 }
-.new-product{
-    /* margin-top: 3em; */
-    font-weight: 600;
-    font-family: sans-serif;
-    color: rgb(82, 79, 79);
-    letter-spacing: 2px;
-    text-align: center;
-    font-size: 30px;
+
+.ps-granite-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--ps-gold);
+  color: var(--ps-obsidian);
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--ps-radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-.text-white{
-    font-size: 16px;
+
+.ps-granite-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
-.align3{
-    margin-top: 6em;
+
+.ps-granite-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ps-white);
+  margin-bottom: 0.65rem;
+}
+
+.ps-granite-desc {
+  color: #cfc6b9;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.ps-granite-note {
+  font-size: 0.8rem;
+  color: #e4c69a;
+  background-color: rgba(180, 138, 82, 0.12);
+  border: 1px dashed rgba(180, 138, 82, 0.45);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--ps-radius-sm);
 }

@@ -1,0 +1,66 @@
+.ps-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  white-space: nowrap;
+}
+
+.ps-brand-emblem {
+  width: 44px;
+  height: 48px;
+  flex: 0 0 auto;
+}
+
+.ps-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.ps-brand-title {
+  font-family: var(--ps-font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid #c8b8a2;
+}
+
+.ps-brand-sub {
+  font-family: var(--ps-font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-top: 0.25rem;
+}
+
+.ps-brand-lockup.is-dark .ps-brand-title {
+  color: #171412;
+}
+
+.ps-brand-lockup.is-dark .ps-brand-sub {
+  color: #6b5e50;
+}
+
+.ps-brand-lockup.is-light .ps-brand-title {
+  color: #faf8f5;
+  border-bottom-color: #443c34;
+}
+
+.ps-brand-lockup.is-light .ps-brand-sub {
+  color: #c7bba8;
+}
+
+@media (max-width: 575px) {
+  .ps-brand-emblem {
+    width: 36px;
+    height: 40px;
+  }
+  .ps-brand-title {
+    font-size: 1.25rem;
+  }
+  .ps-brand-sub {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+}

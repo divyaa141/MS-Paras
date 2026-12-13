@@ -1,137 +1,116 @@
-
-
-.head1{
-    /* width: 100%;
-    background-color: rgb(238, 234, 234);
-    padding: 2px;
-    border-bottom: 1px dashed black;
-     */
-     width: 100%;
-     background-color: #ececec;
-     font-family: sans-serif;
-    font-size: 16px;
-     font-weight: 400;
-  
-     border-bottom: 1px dashed #666;
-     position: relative;
-     /* z-index: 9999; */
-     padding: 0px 0px;
-     line-height: 35px;
-     height: 35px;
- 
-}
-/* .col-md-5{
-    width: 41.66666667%;
-}
-.col-md-2{
-    width: 16.66666667%;
-}
-.col-xs-2{
-    width: 16.66666667%;
-    
-} */
-
-.hidden-xs{
-    color: black;
-} 
-
-.colm{
-    width: 16.66666667%;
+.ps-header-wrap {
+  z-index: 1030;
+  box-shadow: 0 4px 24px rgba(20, 18, 16, 0.06);
 }
 
-
-
-/* .head1{
-    text-align: left;
-} */
-.email{
-    color: black;
-    text-decoration: none;
-    margin-left: 3px;
-
+.ps-navbar {
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ps-border);
 }
-.phone{
-    color: black;
-    text-decoration: none;
-    /* margin-left: 35px; */
 
+.ps-brand {
+  padding: 0;
+  margin-right: 1rem;
 }
-.Download-app{
-    color: black;
-    text-decoration: none;
-    /* margin-right: -85px; */
-    
 
+.ps-brand-logo {
+  height: 52px;
+  width: auto;
 }
-.Login{
-    color: black;
-    text-decoration: none;
-    margin-left: 135px;
-    text-align: right;
 
+.ps-nav-toggle {
+  border-color: var(--ps-border) !important;
 }
-/* .logo{
 
-   padding: 5px;
-   margin-left: 6em;
-   height: 3.5em;
-   width: 50%;
-} */
-/* .header2 a{
-    color: grey;
-    margin: 30px;
-    padding: 10px;
-} */
- /* input{
-     margin: 2px;
- }  */
+.ps-nav-list {
+  gap: 0.35rem;
+}
 
+.ps-nav-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ps-obsidian) !important;
+  padding: 0.55rem 0.9rem !important;
+  position: relative;
+}
 
+.ps-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background-color: var(--ps-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--ps-transition);
+}
 
- 
-/* 
- .header-top-row{
-     width: 100%;
-    background-color: #ececec;
-    font-size: 13px;
-    font-weight: 400;
+.ps-nav-link:hover::after,
+.ps-nav-link:focus::after {
+  transform: scaleX(1);
+}
 
-    border-bottom: 1px dashed #666;
-    position: relative;
-    z-index: 9999;
-    padding: 0px 0px;
-    line-height: 35px;
-    height: 35px;
+.ps-nav-link:hover {
+  color: var(--ps-gold-dark) !important;
+}
 
- }
- .leftpadding5m{
-     padding: 0 10px;
-     color: black;
- }
- .leftpadding5{
-     padding: 0 5px;
- }
+.ps-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 1rem;
+}
 
-  a{
-    
-     text-decoration: none;
-     color: black;
- }
- span {
-     color: black;
- }
- .marginright10m{
-     margin-right: 1px;
-     color: black;
-    
- }
- .marginright10{
-     margin-right: 10px;
-    
- }
- .hidden-xs{
-     color: black;
- }
-  */
-   
- 
+.ps-nav-call-btn,
+.ps-nav-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--ps-radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ps-nav-call-btn {
+  background-color: var(--ps-obsidian);
+  color: var(--ps-white);
+  border: 1px solid var(--ps-obsidian);
+}
+
+.ps-nav-call-btn:hover {
+  background-color: var(--ps-gold-dark);
+  border-color: var(--ps-gold-dark);
+  color: var(--ps-white);
+}
+
+.ps-nav-wa-btn {
+  background-color: var(--ps-whatsapp);
+  color: var(--ps-white);
+  border: 1px solid var(--ps-whatsapp);
+}
+
+.ps-nav-wa-btn:hover {
+  background-color: #18773f;
+  color: var(--ps-white);
+}
+
+@media (max-width: 991px) {
+  .ps-brand-logo {
+    height: 44px;
+  }
+  .ps-nav-actions {
+    margin: 0.85rem 0 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--ps-border);
+  }
+}

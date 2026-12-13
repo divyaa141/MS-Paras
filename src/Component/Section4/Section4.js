@@ -1,71 +1,71 @@
 import React from "react";
+import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { upvcCollection } from "../../data/catalogData";
+import businessInfo, { getTelHref, getWhatsAppHref } from "../../config/businessInfo";
 import "./Section4.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
-
-import brandcard1 from "../../image/brand-card1.svg";
-import brandcard2 from "../../image/brandcard2.svg";
-import brandcard3 from "../../image/brandcard3.svg";
-import brandcard4 from "../../image/brandcard4.svg";
-import brandcard5 from "../../image/brandcard5.svg";
-
-import { Carousel } from "react-responsive-carousel";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
-
 
 function Section4() {
   return (
-    // <section className="bg-light mt-5 division7">
-    <div className="bg-light mt-5 alignment4">
-      <div className="container ">
-        <div className="row align-items-center">
-          <div className="align4">
-          <h3 className="our-brands">OUR BRANDS</h3>
-          <div className="col-md-12 col-12">
-            <Carousel
-              autoPlay
-              showArrows={false}
-              showIndicators={false}
-              showThumbs={false}
-              showStatus={false}
-              interval="3000"
-              infiniteLoop={true}
-              
-            >
-              <div className="img1 ">
-                <img className="brandcard1" src={brandcard1} alt="" />
-               
-
-              </div>
-              <div  className="img1">
-                <img className="brandcard2" src={brandcard2} alt="" />
-              </div>
-              <div  className="img1">
-                <img className="brandcard3" src={brandcard3} alt="" />
-              </div>
-              <div  className="img1">
-                <img className="brandcard4" src={brandcard4} alt="" />
-              </div>
-              <div  className="img1">
-                <img className="brandcard5" src={brandcard5} alt="" />
-              </div>
-            </Carousel>
-            <h1></h1>
-            
-
- 
-
-            
+    <section id="upvc" className="ps-section ps-section--white">
+      <Container>
+        <div className="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+          <div>
+            <span className="ps-eyebrow">Architectural Openings</span>
+            <h2 className="ps-section-title mb-2">
+              UPVC Doors &amp; Windows Solution
+            </h2>
+            <p className="ps-section-subtitle mb-0">
+              Precision UPVC sliding doors and casement windows engineered for
+              clean sightlines, weather resilience, and modern residential and
+              commercial buildings.
+            </p>
           </div>
-
-          </div>
-
-
+          <Link to="/bathwarehome" className="ps-btn-outline">
+            Explore UPVC Solutions
+          </Link>
         </div>
-      </div>
-      </div>
-    // </section>
+
+        <Row className="g-4">
+          {upvcCollection.map((item) => (
+            <Col lg={6} key={item.id} data-aos="fade-up">
+              <article className="ps-card">
+                <div className="ps-card-media ps-upvc-media">
+                  <img src={item.image} alt={item.name} loading="lazy" />
+                  <span className="ps-upvc-tag">{item.tag}</span>
+                </div>
+                <div className="ps-upvc-body">
+                  <h3 className="ps-upvc-title">{item.name}</h3>
+                  <p className="ps-upvc-desc">{item.description}</p>
+                  <p className="ps-placeholder-note mb-3">{item.note}</p>
+                  <div className="d-flex flex-wrap gap-2 mt-auto">
+                    <a
+                      href={getTelHref(businessInfo.primaryPhone)}
+                      className="ps-btn-primary"
+                    >
+                      <i className="fas fa-phone-alt" aria-hidden="true"></i>
+                      Call for Measurements
+                    </a>
+                    <a
+                      href={getWhatsAppHref(
+                        `Hello M/S PARAS STONES, I would like to enquire about ${item.name}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ps-btn-whatsapp"
+                    >
+                      <i className="fab fa-whatsapp" aria-hidden="true"></i>
+                      WhatsApp Enquiry
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Col>
+          ))}
+        </Row>
+      </Container>
+    </section>
   );
 }
-
 
 export default Section4;

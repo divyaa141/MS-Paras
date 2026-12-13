@@ -1,30 +1,97 @@
-/* body{
-    font-family: sans-serif;
-    font-size: 16px;
-} */
-/* .division1{
-    width: 100%;
-    min-height: 17em;
-} */
-
-
-/* .building{
-    font-size: 40px;
-    
-    color:rgb(143, 134, 134);
-    text-align: center;
+.ps-hero {
+  position: relative;
+  background-color: var(--ps-obsidian);
 }
-.para-one{
-    color: rgb(121, 117, 117);
-    text-decoration: none;
-    font-family: sans-serif;
-    font-size: 16px;
-    
+
+.ps-hero-slide {
+  position: relative;
+  height: min(78vh, 660px);
+  min-height: 460px;
 }
-.hr1{
-    width: 100%;
-} */
-.home_carouse{
-    padding-left: 8px;
-    padding-right: 8px;
+
+.ps-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ps-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(16, 14, 12, 0.84) 0%,
+    rgba(16, 14, 12, 0.56) 52%,
+    rgba(16, 14, 12, 0.28) 100%
+  );
+}
+
+.ps-hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.ps-hero-box {
+  max-width: 670px;
+  color: var(--ps-white);
+}
+
+.ps-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ps-gold);
+  margin-bottom: 0.9rem;
+}
+
+.ps-hero-title {
+  font-family: var(--ps-font-display);
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ps-white);
+  margin-bottom: 1.1rem;
+}
+
+.ps-hero-subtitle {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  color: #e6dfd4;
+  margin-bottom: 1.85rem;
+  max-width: 580px;
+}
+
+.ps-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.ps-hero .carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--ps-gold);
+}
+
+@media (max-width: 767px) {
+  .ps-hero-slide {
+    height: auto;
+    min-height: 480px;
+  }
+  .ps-hero-img {
+    min-height: 480px;
+  }
+  .ps-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 14, 12, 0.65) 0%,
+      rgba(16, 14, 12, 0.85) 100%
+    );
+  }
 }

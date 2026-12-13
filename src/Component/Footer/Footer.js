@@ -1,105 +1,137 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { Container, Row, Col } from "react-bootstrap";
+import BrandLogo from "../BrandLogo/BrandLogo";
+import businessInfo, { getTelHref, getWhatsAppHref } from "../../config/businessInfo";
 import "./Footer.css";
-import whitelogo from "../../image/somanywhite-logo.png";
-import recog1 from "../../image/recog1.jpg";
-import recog2 from "../../image/recog2.jpg";
-import recog3 from "../../image/recog3.jpg";
-import recog4 from "../../image/recog4.jpg";
-import recog5 from "../../image/recog5.jpg";
-import recog6 from "../../image/recog6.jpg";
-import recog7 from "../../image/recog7.jpg";
-import recog8 from "../../image/recog8.jpg";
-import recog9 from "../../image/recog9.jpg";
-import recog10 from "../../image/recog10.jpg";
-import { InputGroup, FormControl, Button } from "react-bootstrap";
-function Footer() {
-  return (
-    <footer className="bg-dark footer1">
-      <div className="container">
-        <div className="row">
-          <div className="col-md-2 col-8">
-            <img className="whitelogo mt-3" src={whitelogo} alt="" />
-          </div>
-        </div>
-        <div className="row">
-          <div className="col-md-12 col-12">
-            <p className="paras">
-              With 49 years of redefining the Indian interior décor and tiles
-              industry, Somany Ceramics is your ideal destination for an
-              extensive range of products including ceramic tile, floor tiles,
-              polished vitrified tiles, digital tiles, wall tiles, wall
-              claddings, sanitary ware, bathroom fittings, and state-of-the-art
-              tile laying solutions. We are a complete décor solutions provider
-              and understand the evolving needs of customers and the dynamic
-              trends in the market. Our high quality craftsmanship,
-              ground-breaking style and focus on innovation remains unparalleled
-              in the industry. This is testified by our expertise in everything
-              encompassing the domain of floor tiles design, bathroom tiles
-              design, wall tiles design, kitchen tiles design, marble tiles,
-              wooden floor tiles design, and bathroom fittings. We also offer
-              world class tile laying solutions with our Tile Master training
-              program, waterproof and chemical-resistant Ezy Grout, and Ezy Fix
-              adhesive which makes us a one-stop shop for all your tiling needs.
-              Build your dream spaces and experience limitless décor
-              possibilities, only with Somany Ceramics.
-              <span>&nbsp;Know More</span>
-            </p>
-            {/* <hr className="second-line"></hr> */}
-          </div>
-        </div>
 
-        <div className="row">
-          <div className="col-md-12 col-12">
-            <InputGroup className="mb-3">
-              <FormControl
-                className="formcontrol"
-                placeholder="Enter your email address and subscribe to our newsletter"
-                aria-label="Recipient's username"
-                aria-describedby="basic-addon2"
-              />
-              <InputGroup.Append>
-                <Button variant="outline-secondary" className="buttn1">
-                  SUBSCRIBE
-                </Button>
-              </InputGroup.Append>
-            </InputGroup>
-            <hr></hr>
-          </div>
+function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="ps-footer">
+      <Container>
+        <Row className="gy-4 pb-5 ps-footer-top">
+          <Col lg={4} md={6}>
+            <div className="mb-3">
+              <BrandLogo variant="light" />
+            </div>
+            <p className="ps-footer-desc">
+              {businessInfo.name} is a modern building-materials showroom offering
+              Italian &amp; Indian Marble, Premium Granite, Floor, Wall, Bathroom,
+              Kitchen &amp; Decorative Tiles, and UPVC Doors &amp; Windows for
+              residential and commercial spaces.
+            </p>
+            {businessInfo.gstin && (
+              <p className="ps-footer-gst">GSTIN: {businessInfo.gstin}</p>
+            )}
+          </Col>
+
+          <Col lg={2} md={6} sm={6}>
+            <h4 className="ps-footer-heading">Navigation</h4>
+            <ul className="ps-footer-links">
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+              <li>
+                <Link to="/#about">About Us</Link>
+              </li>
+              <li>
+                <Link to="/#products">Our Products</Link>
+              </li>
+              <li>
+                <Link to="/#gallery">Showroom Gallery</Link>
+              </li>
+              <li>
+                <Link to="/#contact">Contact Us</Link>
+              </li>
+            </ul>
+          </Col>
+
+          <Col lg={3} md={6} sm={6}>
+            <h4 className="ps-footer-heading">Collections</h4>
+            <ul className="ps-footer-links">
+              <li>
+                <Link to="/#marble">Italian &amp; Indian Marble</Link>
+              </li>
+              <li>
+                <Link to="/#granite">Premium Granite Slabs</Link>
+              </li>
+              <li>
+                <Link to="/tilehome">Tiles Collection</Link>
+              </li>
+              <li>
+                <Link to="/bathwarehome">UPVC Doors &amp; Windows</Link>
+              </li>
+              <li>
+                <Link to="/catalogueshome">Product Categories</Link>
+              </li>
+            </ul>
+          </Col>
+
+          <Col lg={3} md={6}>
+            <h4 className="ps-footer-heading">Contact Showroom</h4>
+            <ul className="ps-footer-contact">
+              <li>
+                <i className="fas fa-phone-alt" aria-hidden="true"></i>
+                <div>
+                  <span className="ps-footer-label">Primary Phone</span>
+                  <a href={getTelHref(businessInfo.primaryPhone)}>
+                    {businessInfo.primaryPhone}
+                  </a>
+                </div>
+              </li>
+              <li>
+                <i className="fas fa-mobile-alt" aria-hidden="true"></i>
+                <div>
+                  <span className="ps-footer-label">Alternate Phone</span>
+                  <a href={getTelHref(businessInfo.alternatePhone)}>
+                    {businessInfo.alternatePhone}
+                  </a>
+                </div>
+              </li>
+              <li>
+                <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <div>
+                  <span className="ps-footer-label">Showroom Address</span>
+                  <a
+                    href={businessInfo.googleMaps.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ps-footer-muted"
+                  >
+                    {businessInfo.address.line1}
+                  </a>
+                </div>
+              </li>
+            </ul>
+
+            <div className="ps-footer-actions">
+              <a
+                href={getTelHref(businessInfo.primaryPhone)}
+                className="ps-footer-action-call"
+              >
+                <i className="fas fa-phone-alt" aria-hidden="true"></i> Call Now
+              </a>
+              <a
+                href={getWhatsAppHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-footer-action-wa"
+              >
+                <i className="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+              </a>
+            </div>
+          </Col>
+        </Row>
+
+        <div className="ps-footer-bottom">
+          <p className="mb-0">
+            &copy; {currentYear} {businessInfo.name}. All Rights Reserved.
+          </p>
+          <p className="mb-0 ps-footer-cat">{businessInfo.tagline}</p>
         </div>
-        <div className="row pb-5">
-          <h5 className="our-recognition">Our Recognition</h5>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog1" src={recog1} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2 ">
-            <img className="recog2" src={recog2} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2 ">
-            <img className="recog3" src={recog3} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog4" src={recog4} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2 ">
-            <img className="recog5" src={recog5} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog6" src={recog6} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog7" src={recog7} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog8" src={recog8} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog9" src={recog9} alt="" />
-          </div>
-          <div className="col-md-1 col-5 m-2">
-            <img className="recog10" src={recog10} alt="" />
-          </div>
-        </div>
-      </div>
+      </Container>
     </footer>
   );
 }

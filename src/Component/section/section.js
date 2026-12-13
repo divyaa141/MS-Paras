@@ -1,47 +1,54 @@
 import React from "react";
+import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { productPillars } from "../../data/catalogData";
 import "./section.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
-
-import { Button } from "react-bootstrap";
-import sectionimg2 from "../../image/section-image2.jpg";
-import sectionimg7 from "../../image/section-img7.jpg";
-import sectionimg6 from "../../image/section-img6.jpg";
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-AOS.init({
-  duration:1000
-});
 
 export default function Section() {
   return (
-    <div className="bg-light mt-5 alignment">
-      {/* <section className="bg-light division3"> */}
-      <div className="container">
-        <div className="row mt-4 ">
-          <div className="col-md-6 col-12" data-aos="fade-right">
-            <img className="sectionimg2 mt-4" src={sectionimg2} alt=""></img>
-
-            <img className="sectionimg7 m-3" src={sectionimg7} alt=""></img>
-            <img className="sectionimg6 m-3" src={sectionimg6} alt=""></img>
-          </div>
-          <div className="col-md-6 col-12">
-              <div className="align" data-aos="fade-up">
-            <h2 className=" Tiles">TILES</h2>
-            <p className="p2">
-              Somany has adorned homes with delight, exuberance and
-              vivaciousness resounding with the quality, strength and life of
-              its  products for over four decades. A complete solution
-              provider in terms of décor solutions with widest product selection
-              categories – Ceramic Wall and Floor, Polished Vitrified Tiles,
-              Glazed Vitrified Tiles, Outdoor Tiles.
-            </p>
-            <Button className=" btn btn-light button1 ">SEE MORE</Button>
-            <h1></h1>
-            </div>
-          </div>
+    <section id="products" className="ps-section ps-section--stone">
+      <Container>
+        <div className="ps-section-header mb-5" data-aos="fade-up">
+          <span className="ps-eyebrow">Our Products</span>
+          <h2 className="ps-section-title">
+            Architectural Surfaces &amp; Glazing Under One Roof
+          </h2>
+          <p className="ps-section-subtitle">
+            Explore our four core showroom divisions—curated to bring cohesion
+            across floors, walls, countertops, bathrooms, kitchens, and window
+            openings.
+          </p>
         </div>
-      </div>
-    </div>
-    //   </section>
+
+        <Row className="g-4">
+          {productPillars.map((pillar) => (
+            <Col lg={3} md={6} key={pillar.id} data-aos="fade-up">
+              <article className="ps-card">
+                <div className="ps-card-media">
+                  <img
+                    src={pillar.image}
+                    alt={pillar.title}
+                    loading="lazy"
+                  />
+                  <span className="ps-pillar-tag">{pillar.tag}</span>
+                </div>
+                <div className="ps-pillar-body">
+                  <h3 className="ps-pillar-title">{pillar.title}</h3>
+                  <p className="ps-pillar-desc">{pillar.description}</p>
+                  <div className="ps-pillar-actions">
+                    <a href={pillar.href} className="ps-pillar-link">
+                      View Collection <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <Link to={pillar.route} className="ps-pillar-sublink">
+                      Dedicated Page
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </Col>
+          ))}
+        </Row>
+      </Container>
+    </section>
   );
 }
