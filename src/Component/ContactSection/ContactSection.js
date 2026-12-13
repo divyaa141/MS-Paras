@@ -151,11 +151,6 @@ export default function ContactSection() {
                   WhatsApp Enquiry
                 </a>
               </div>
-
-              <p className="ps-placeholder-note mt-3 mb-0">
-                WhatsApp target: {businessInfo.whatsapp.displayNumber} —{" "}
-                {businessInfo.whatsapp.note}
-              </p>
             </div>
           </Col>
 

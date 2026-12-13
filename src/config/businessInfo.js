@@ -17,9 +17,7 @@ const businessInfo = {
   whatsapp: {
     // Set to primaryPhone ("9835164152") or alternatePhone ("9709241020"), or custom digits
     numberWithCountryCode: "919835164152",
-    displayNumber: "9835164152",
     isConfigured: true,
-    note: "Configurable in src/config/businessInfo.js (currently set to primary contact; update if WhatsApp is on the alternate number).",
     defaultMessage:
       "Hello M/S PARAS STONES, I would like to enquire about your Marble, Granite, Tiles, and UPVC Doors & Windows collection.",
   },
